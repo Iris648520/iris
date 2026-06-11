@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李冰莹 · 英文出镜记者</title>
+  <style>
+    /* ============================
+       CSS 变量 & 全局重置
+    ============================ */
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --accent: #3b82f6;       /* 活力蓝 */
+      --accent-light: #eff6ff;
+      --accent2: #10b981;      /* 点缀绿（技能进度条） */
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 16px rgba(59,130,246,.08);
+      --shadow-hover: 0 6px 24px rgba(59,130,246,.16);
+      --transition: .25s cubic-bezier(.4,0,.2,1);
+      --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ============================
+       顶部导航栏
+    ============================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      z-index: 1000;
+      transition: box-shadow var(--transition);
+    }
+    #navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.08); }
+
+    .nav-brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+    .nav-brand span { color: var(--accent); }
+
+    /* PC导航链接 */
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links li button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+    .nav-links li button:hover,
+    .nav-links li button.active {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* 汉堡菜单（移动端） */
+    #hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border: none;
+      background: none;
+    }
+    #hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    #hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #hamburger.open span:nth-child(2) { opacity: 0; }
+    #hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* 移动端下拉菜单 */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), color var(--transition);
+    }
+    #mobile-menu button:hover,
+    #mobile-menu button.active {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* ============================
+       主内容区
+    ============================ */
+    #main {
+      padding-top: var(--nav-h);
+      min-height: 100vh;
+    }
+
+    /* 各栏目页面 */
+    .page-section {
+      display: none;
+      animation: fadeIn .35s ease forwards;
+    }
+    .page-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 内容容器 */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* 卡片组件 */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+
+    /* 节标题 */
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--border), transparent);
+      margin-left: 8px;
+    }
+    .section-title .icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--accent-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* 标签徽章 */
+    .badge {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--accent-light);
+      color: var(--accent);
+      margin: 3px 3px 3px 0;
+      white-space: nowrap;
+    }
+    .badge.green {
+      background: #ecfdf5;
+      color: #059669;
+    }
+    .badge.orange {
+      background: #fff7ed;
+      color: #ea580c;
+    }
+
+    /* ============================
+       首页 / 个人简介
+    ============================ */
+    #page-home .hero {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 48px 40px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 20px;
+    }
+
+    /* 头像区域 */
+    .avatar-wrap {
+      flex-shrink: 0;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--accent), 0 8px 28px rgba(59,130,246,.3);
+      position: relative;
+    }
+    .avatar-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 5%;
+      border-radius: 50%;
+      display: none;
+    }
+    .avatar-initials { pointer-events: none; }
+
+    .hero-info { flex: 1; min-width: 0; }
+    .hero-name {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero-tagline {
+      font-size: .95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding: 12px 16px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 18px;
+    }
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .contact-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .85rem;
+      color: var(--text-secondary);
+      background: var(--bg);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+    .contact-pill .ci { font-size: .9rem; }
+
+    /* 求职意向卡 */
+    .intention-card {
+      background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      color: #fff;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 24px rgba(59,130,246,.25);
+    }
+    .intention-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      opacity: .85;
+      letter-spacing: .5px;
+    }
+    .intention-card p {
+      font-size: .95rem;
+      line-height: 1.75;
+      opacity: .95;
+    }
+
+    /* 自我评价 */
+    .self-eval p {
+      font-size: .95rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* ============================
+       工作经历 / 时间线
+    ============================ */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 6px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--border));
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+
+    /* 时间线圆点 */
+    .tl-dot {
+      position: absolute;
+      left: -24px; top: 4px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--accent);
+      transition: transform var(--transition);
+    }
+    .tl-item:hover .tl-dot { transform: scale(1.3); }
+
+    .tl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .tl-company {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .tl-date {
+      font-size: .82rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .tl-role {
+      font-size: .9rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .tl-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tl-bullets li {
+      font-size: .9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding-left: 18px;
+      position: relative;
+    }
+    .tl-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: .8rem;
+      top: .05em;
+    }
+    .tl-bullets li strong {
+      color: var(--text-primary);
+    }
+    .highlight-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 实习经历缩小版 */
+    .intern-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .intern-item {
+      border-left: 3px solid var(--border);
+      padding-left: 16px;
+      transition: border-color var(--transition);
+    }
+    .intern-item:hover { border-left-color: var(--accent); }
+    .intern-item .tl-dot-sm {
+      display: none;
+    }
+
+    /* ============================
+       教育背景
+    ============================ */
+    .edu-card {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .edu-logo {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .edu-info { flex: 1; }
+    .edu-school {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .edu-meta span {
+      font-size: .85rem;
+      color: var(--text-secondary);
+    }
+    .edu-meta .dot { color: var(--border); }
+    .edu-gpa {
+      display: inline-block;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    /* ============================
+       技能特长
+    ============================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .skill-group-title {
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* 语言技能进度条 */
+    .lang-item { margin-bottom: 14px; }
+    .lang-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .lang-name { font-size: .9rem; font-weight: 600; color: var(--text-primary); }
+    .lang-score { font-size: .85rem; color: var(--accent); font-weight: 700; }
+    .progress-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent), #06b6d4);
+      transition: width 1s cubic-bezier(.4,0,.2,1);
+      width: 0; /* 初始为0，JS触发动画 */
+    }
+
+    /* 专业软件标签云 */
+    .software-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .soft-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+    .soft-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+    .soft-tag .level {
+      font-size: .7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ============================
+       证书 / 荣誉
+    ============================ */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cert-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .cert-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(59,130,246,.1);
+      transform: translateY(-1px);
+    }
+    .cert-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .cert-text strong {
+      display: block;
+      font-size: .9rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .cert-text span {
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================
+       项目作品集
+    ============================ */
+
+    /* 分类标题栏 */
+    .portfolio-category {
+      margin-bottom: 28px;
+    }
+    .portfolio-cat-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .portfolio-cat-title .cat-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      color: var(--accent);
+      margin-left: auto;
+    }
+
+    /* 作品网格 */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    /* 单个作品卡片 */
+    .pf-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      cursor: pointer;
+    }
+    .pf-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(59,130,246,.12);
+      transform: translateY(-2px);
+    }
+    .pf-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .pf-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .pf-title {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      flex: 1;
+    }
+    .pf-desc {
+      font-size: .83rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .pf-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .pf-tag {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #059669;
+    }
+    .pf-tag.blue {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+    .pf-tag.orange {
+      background: #fff7ed;
+      color: #ea580c;
+    }
+    .pf-link-hint {
+      font-size: .78rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    /* 论文卡片（全宽大卡） */
+    .thesis-card {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      color: #fff;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .thesis-card::before {
+      content: '"';
+      position: absolute;
+      right: 24px; top: -10px;
+      font-size: 8rem;
+      color: rgba(255,255,255,.06);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .thesis-eyebrow {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 10px;
+    }
+    .thesis-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .thesis-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .thesis-meta-item {
+      font-size: .82rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .thesis-abstract {
+      font-size: .88rem;
+      color: #94a3b8;
+      line-height: 1.7;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 12px;
+    }
+    .thesis-abstract strong { color: #cbd5e1; }
+
+    /* ============================
+       响应式 — 移动端适配
+    ============================ */
+    @media (max-width: 700px) {
+      #navbar { padding: 0 16px; }
+      .nav-links { display: none; }
+      #hamburger { display: flex; }
+
+      .container { padding: 28px 16px 60px; }
+
+      #page-home .hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 32px 20px;
+        gap: 24px;
+      }
+      .hero-contacts { justify-content: center; }
+      .hero-tagline { text-align: left; }
+
+      .avatar-wrap { width: 110px; height: 110px; font-size: 2rem; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+
+      .card { padding: 20px 18px; }
+      .intention-card { padding: 22px 20px; }
+
+      .edu-card { flex-direction: column; gap: 12px; }
+      .edu-logo { width: 44px; height: 44px; font-size: 1rem; }
+
+      .tl-header { flex-direction: column; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .thesis-card { padding: 20px 18px; }
+    }
+
+    @media (max-width: 400px) {
+      .hero-name { font-size: 1.7rem; }
+    }
+
+    /* ============================
+       减少动效（无障碍）
+    ============================ */
+    @media (prefers-reduced-motion: reduce) {
+      .card, .cert-item, .soft-tag { transition: none; }
+      .page-section { animation: none; }
+      .progress-fill { transition: none; }
+    }
+
+    /* ============================
+       页脚
+    ============================ */
+    .site-footer {
+      text-align: center;
+      font-size: .78rem;
+      color: var(--text-muted);
+      padding: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== 顶部导航 ========== -->
+<nav id="navbar">
+  <div class="nav-brand">李冰莹 <span>·</span> Resume</div>
+  <ul class="nav-links">
+    <li><button class="active" data-target="page-home">首页</button></li>
+    <li><button data-target="page-experience">工作经历</button></li>
+    <li><button data-target="page-education">教育背景</button></li>
+    <li><button data-target="page-skills">技能特长</button></li>
+    <li><button data-target="page-certs">证书 &amp; 荣誉</button></li>
+    <li><button data-target="page-portfolio">项目作品集</button></li>
+  </ul>
+  <!-- 移动端汉堡 -->
+  <button id="hamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- 移动端菜单 -->
+<div id="mobile-menu">
+  <button class="active" data-target="page-home">🏠 首页</button>
+  <button data-target="page-experience">💼 工作经历</button>
+  <button data-target="page-education">🎓 教育背景</button>
+  <button data-target="page-skills">⚡ 技能特长</button>
+  <button data-target="page-certs">🏆 证书 &amp; 荣誉</button>
+  <button data-target="page-portfolio">🎬 项目作品集</button>
+</div>
+
+<!-- ========== 主内容区 ========== -->
+<main id="main">
+
+  <!-- ===== 首页 ===== -->
+  <section id="page-home" class="page-section active">
+    <div class="container">
+
+      <!-- Hero 卡片 -->
+      <div class="hero">
+        <!-- 头像：JS探测加载，未加载时显示渐变+首字母占位
+             将 avatar.png / avatar.jpg / avatar.jpeg 放到同目录即可自动显示 -->
+        <div class="avatar-wrap" id="avatarWrap">
+          <span class="avatar-initials" style="display:none;">冰</span>
+          <img id="avatarImg" src="data:image/jpeg;base64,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" alt="李冰莹头像" style="display:block;" />
+        </div>
+        <div class="hero-info">
+          <div class="hero-name">李冰莹</div>
+          <div class="hero-title">英文出镜记者 · 国际传播专家</div>
+          <div class="hero-tagline">
+            NYU 新闻传播硕士（GPA 3.88）｜托福 108 分｜4年+ 国际内容运营经验<br>
+            精通海外社媒矩阵 &amp; 跨文化内容策划，具备专业英文全媒体出镜与创作能力
+          </div>
+          <div class="hero-contacts">
+            <div class="contact-pill"><span class="ci">📞</span> (+86) 13240522603</div>
+            <div class="contact-pill"><span class="ci">✉️</span> bingyingdre@sina.com</div>
+            <div class="contact-pill"><span class="ci">🎂</span> 1997.05.22</div>
+            <div class="contact-pill"><span class="ci">📍</span> 广东 · 东莞</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 求职意向 -->
+      <div class="intention-card">
+        <h3>🎯 求职意向 — 对外传播部 · 英文出镜记者</h3>
+        <p>顶级名校新闻传播学科背景，具备极强的专业英文全媒体内容创作与国际传播能力（托福108分）。精通海外主流社交媒体（INS、Facebook）的账号矩阵管理与国际重大议题的全链路操盘。具备优秀的跨文化跨部门统筹协作经验与敏锐的新闻出镜素养，忠诚党的新闻事业。</p>
+      </div>
+
+      <!-- 自我评价 -->
+      <div class="card self-eval">
+        <div class="section-title"><span class="icon">💬</span>自我评价</div>
+        <p>新闻传播背景，具备专业英文内容创作与国际传播能力；拥有海外社媒运营、跨文化内容策划及国际议题传播实战经验，可独立完成英文全媒体内容的策划、制作与推广；擅长快速响应议题、统筹项目落地与跨部门协作，对国际传播领域有深刻理解，适配英文出镜记者岗位需求。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 工作经历 ===== -->
+  <section id="page-experience" class="page-section">
+    <div class="container">
+
+      <!-- 正式工作 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">💼</span>工作经历</div>
+        <div class="timeline">
+
+          <!-- 伴伴 -->
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-header">
+              <div class="tl-company">伴伴</div>
+              <div class="tl-date">2023.07 — 2025.12</div>
+            </div>
+            <div class="tl-role">运营主管（南亚大区）· 跨境团队统筹 / 内容生态建设</div>
+            <ul class="tl-bullets">
+              <li>
+                <strong>跨文化内容策划与全媒体报道：</strong>主导南亚大区本土化用户原创内容生态搭建，鼓励、扶持具备地缘政治、文化特色及社会热点的自制内容。通过精准策划，推动<span class="highlight-num">日均落地 3 场</span>高互动性的本土原创主题活动，打造了兼具地域文化深度与国际传播力的内容社区。
+              </li>
+              <li>
+                <strong>国际IP联动与短视频采编：</strong>高效对接并整合国际级IP资源（如宝莱坞明星等），牵头策划并全链路执行多场极具海外影响力的明星联动深度内容项目，定制适配海外受众的本土化传播策略。
+              </li>
+              <li>
+                <strong>内容策略优化与危机公关：</strong>密切关注海外市场政策动态与受众痛点，基于严密的数据洞察快速调整内容激励方案；在外部政策波动期迅速输出定制化内容补给方案，实现核心用户低流失率，展现极强内容策略敏锐度与快速响应能力。
+              </li>
+            </ul>
+          </div>
+
+          <!-- BIGO -->
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-header">
+              <div class="tl-company">BIGO</div>
+              <div class="tl-date">2021.11 — 2023.06</div>
+            </div>
+            <div class="tl-role">内容运营（南亚大区）· 国际重大议题操盘 / 海外社媒矩阵运营</div>
+            <ul class="tl-bullets">
+              <li>
+                <strong>国际公益传播项目操盘：</strong>面对孟加拉水灾等重大国际突发性人道主义议题，在<span class="highlight-num">24小时内迅速响应</span>，独立策划并全链路上线「为灾区孩子点亮一盏灯」国际公益全媒体项目，单日筹得善款达 <span class="highlight-num">$100,000</span>，获得海外地方政府机构及主流媒体认可。
+              </li>
+              <li>
+                <strong>海外社交媒体矩阵运营：</strong>独立负责 Instagram、Facebook 等海外主流社媒账号全生命周期运营，把控英文采编、原创图文视频脚本、国际KOL对接，精准洞察海外受众偏好。
+              </li>
+              <li>
+                <strong>跨地域跨部门项目统筹：</strong>主导团队OKR制定与追踪，统筹海外本土化采编团队，高效协同市场、技术、全球运营中心，具备国际化跨文化项目管理能力。
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 实习经历 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">🌱</span>实习与校园经历</div>
+        <div class="intern-grid">
+
+          <!-- 腾讯 -->
+          <div class="intern-item">
+            <div class="tl-header">
+              <div class="tl-company">腾讯 <span style="font-size:.85rem;font-weight:400;color:var(--text-muted)">/ 媒介公关实习生</span></div>
+              <div class="tl-date">2020.10 — 2021.01</div>
+            </div>
+            <ul class="tl-bullets" style="margin-top:8px;">
+              <li><strong>媒体舆论监测与复盘：</strong>监测行业主流媒体与自媒体报道，研判敏感舆情并协同制定化解方案，定期输出舆情复盘报告。</li>
+              <li><strong>媒体关系与活动执行：</strong>维护高端媒体资源，协助记者接待、专访排期；全程对接腾讯2020企业微信大会等大型发布会媒体工作。</li>
+            </ul>
+          </div>
+
+          <!-- 万博宣伟 -->
+          <div class="intern-item">
+            <div class="tl-header">
+              <div class="tl-company">万博宣伟 (Weber Shandwick) <span style="font-size:.85rem;font-weight:400;color:var(--text-muted)">/ 新媒体公关实习生</span></div>
+              <div class="tl-date">2020.07 — 2020.09</div>
+            </div>
+            <ul class="tl-bullets" style="margin-top:8px;">
+              <li><strong>品牌传播与稿件审核：</strong>对接贝德玛、Make Up Forever等国际品牌，制定新媒体传播方案，校对双语稿件，KOC稿件平均阅读量1000+。</li>
+              <li><strong>传播数据分析：</strong>梳理微信、小红书等平台传播数据，制作可视化结案报告，辅助团队优化分发策略。</li>
+            </ul>
+          </div>
+
+          <!-- NYU PR League -->
+          <div class="intern-item">
+            <div class="tl-header">
+              <div class="tl-company">NYU PR League <span style="font-size:.85rem;font-weight:400;color:var(--text-muted)">/ 国际学生关系主席</span></div>
+              <div class="tl-date">2020.05 — 2021.01</div>
+            </div>
+            <ul class="tl-bullets" style="margin-top:8px;">
+              <li><strong>国际活动策划：</strong>统筹秋季国际新生线上迎新峰会，整合<span class="highlight-num">500+全球新生</span>诉求，邀请学院导师线上答疑。</li>
+              <li><strong>跨部门援助工作：</strong>疫情期间翻译科普防疫政策，联动财务部为<span class="highlight-num">1000+国际留学生</span>申请紧急防疫援助金。</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 教育背景 ===== -->
+  <section id="page-education" class="page-section">
+    <div class="container">
+
+      <div class="card">
+        <div class="section-title"><span class="icon">🎓</span>教育背景</div>
+
+        <!-- NYU -->
+        <div class="edu-card" style="margin-bottom:28px;">
+          <div class="edu-logo">N</div>
+          <div class="edu-info">
+            <div class="edu-school">纽约大学 (New York University)</div>
+            <div class="edu-meta">
+              <span class="badge">硕士</span>
+              <span class="dot">·</span>
+              <span>专业研究学院 · 公共关系与企业传播</span>
+              <span class="dot">·</span>
+              <span>2019.09 — 2021.09</span>
+            </div>
+            <div>
+              <span class="edu-gpa">GPA 3.88 / 4.0 &nbsp;（前 5%）</span>
+              <span style="display:inline-block;margin-left:8px;">
+                <span class="badge">纽约大学研究生奖学金</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 川大 -->
+        <div class="edu-card">
+          <div class="edu-logo" style="background:#fff7ed;color:#ea580c;">川</div>
+          <div class="edu-info">
+            <div class="edu-school">四川大学</div>
+            <div class="edu-meta">
+              <span class="badge orange">本科</span>
+              <span class="dot">·</span>
+              <span>文学与新闻学院 · 新闻学</span>
+              <span class="dot">·</span>
+              <span>2015.09 — 2019.09</span>
+            </div>
+            <div>
+              <span class="edu-gpa" style="background:#fff7ed;color:#ea580c;">GPA 3.56 / 4.0 &nbsp;（前 10%）</span>
+              <span style="display:inline-block;margin-left:8px;">
+                <span class="badge orange">一等奖学金</span>
+                <span class="badge orange">优秀学生干部</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 技能特长 ===== -->
+  <section id="page-skills" class="page-section">
+    <div class="container">
+
+      <!-- 语言能力 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">🌐</span>语言能力</div>
+
+        <div class="lang-item">
+          <div class="lang-top">
+            <div class="lang-name">英语 · English</div>
+            <div class="lang-score">托福 TOEFL 108 / 120</div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="90"></div>
+          </div>
+          <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px;">具备优秀英文撰稿、口语出镜能力</div>
+        </div>
+
+        <div class="lang-item">
+          <div class="lang-top">
+            <div class="lang-name">中文 · 普通话</div>
+            <div class="lang-score">母语</div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="100"></div>
+          </div>
+        </div>
+
+        <div class="lang-item">
+          <div class="lang-top">
+            <div class="lang-name">粤语 · Cantonese</div>
+            <div class="lang-score">母语</div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="100"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 专业软件 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">🛠️</span>专业软件 &amp; 工具</div>
+        <div style="margin-bottom:16px;">
+          <div class="skill-group-title">精通</div>
+          <div class="software-tags">
+            <div class="soft-tag">Microsoft Word <span class="level">精通</span></div>
+            <div class="soft-tag">Microsoft Excel <span class="level">精通</span></div>
+            <div class="soft-tag">PowerPoint <span class="level">精通</span></div>
+            <div class="soft-tag">Cision <span class="level">精通 · 认证</span></div>
+          </div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div class="skill-group-title">熟练</div>
+          <div class="software-tags">
+            <div class="soft-tag">Adobe Photoshop <span class="level">熟练</span></div>
+            <div class="soft-tag">Adobe Audition <span class="level">熟练</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">掌握</div>
+          <div class="software-tags">
+            <div class="soft-tag">Premiere Pro (PR) <span class="level">视频剪辑</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心软技能 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">✨</span>核心能力</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="badge green">英文出镜 &amp; 播报</span>
+          <span class="badge green">国际议题全链路操盘</span>
+          <span class="badge green">海外社媒矩阵运营</span>
+          <span class="badge green">跨文化内容策划</span>
+          <span class="badge green">危机公关响应</span>
+          <span class="badge green">跨部门项目统筹</span>
+          <span class="badge green">英文新闻稿撰写</span>
+          <span class="badge green">KOL / KOC 资源对接</span>
+          <span class="badge green">数据洞察与内容策略优化</span>
+          <span class="badge green">国际公益传播</span>
+          <span class="badge">Instagram 运营</span>
+          <span class="badge">Facebook 运营</span>
+          <span class="badge">OKR 目标管理</span>
+          <span class="badge">舆情监测与分析</span>
+          <span class="badge">品牌双语传播</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 证书 & 荣誉 ===== -->
+  <section id="page-certs" class="page-section">
+    <div class="container">
+
+      <!-- 资格证书 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">📜</span>资格证书</div>
+        <div class="cert-grid">
+          <div class="cert-item">
+            <div class="cert-icon">🏅</div>
+            <div class="cert-text">
+              <strong>Cision 国际媒体公关认证</strong>
+              <span>全球顶级媒体公关工具专业认证</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">📰</div>
+            <div class="cert-text">
+              <strong>英文新闻稿证书</strong>
+              <span>专业英文新闻写作能力认证</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">✍️</div>
+            <div class="cert-text">
+              <strong>今日头条优秀创作者</strong>
+              <span>内容创作平台认证优秀作者</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">🚗</div>
+            <div class="cert-text">
+              <strong>机动车驾驶证</strong>
+              <span>C1 驾驶资格</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 所获荣誉 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">🏆</span>所获荣誉</div>
+        <div class="cert-grid">
+          <div class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div class="cert-text">
+              <strong>纽约大学研究生奖学金</strong>
+              <span>NYU 优秀研究生奖学金获得者</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">⭐</div>
+            <div class="cert-text">
+              <strong>四川大学一等奖学金</strong>
+              <span>本科学业成绩前 10%</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">🌟</div>
+            <div class="cert-text">
+              <strong>优秀学生干部</strong>
+              <span>四川大学校级荣誉</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">🔬</div>
+            <div class="cert-text">
+              <strong>省级创新项目负责人</strong>
+              <span>主持省级创新创业项目</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 项目作品集 ===== -->
+  <section id="page-portfolio" class="page-section">
+    <div class="container">
+
+      <!-- 毕业论文 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">📖</span>学术研究 · 毕业论文</div>
+        <div class="thesis-card">
+          <div class="thesis-eyebrow">NYU · Master's Capstone · 2021</div>
+          <div class="thesis-title">Young People's Perception of Internet Companies' Reputation Through Earned Media — Taking Tencent As an Example</div>
+          <div class="thesis-meta-row">
+            <div class="thesis-meta-item">🎓 纽约大学专业研究学院</div>
+            <div class="thesis-meta-item">📋 公共关系与企业传播</div>
+            <div class="thesis-meta-item">👩‍🏫 导师：Prof. Marshall Wilen</div>
+          </div>
+          <div class="thesis-abstract">
+            <strong>研究摘要：</strong>探讨中国年轻人（18-24岁）通过传统媒体（Earned Media）对互联网企业声誉的认知，以腾讯为研究对象。通过在线问卷调查195名受访者，发现：虽然社交媒体是年轻人获取信息最主要的渠道，但<strong>传统媒体仍是最受信任的媒介</strong>，且对年轻人的企业声誉认知具有显著影响。18-24岁受访者对传统媒体的信任度高于25岁以上群体。个人使用体验与相关新闻报道是影响腾讯声誉认知的两大核心因素。
+          </div>
+        </div>
+      </div>
+
+      <!-- 四川大学电视台作品 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">📺</span>四川大学学生电视台 · 视频中心采编</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-bottom:16px;line-height:1.7;">
+          本科就读期间在四川大学学生电视台视频中心担任采编，参与策划、拍摄、撰稿多项校园重大事件报道。
+          代表作为<strong>四川大学120周年校庆</strong>系列推文，单篇推文阅读量突破 <span style="color:var(--accent);font-weight:700;">20万+</span>，新增关注人数 <span style="color:var(--accent);font-weight:700;">5000+</span>。
+        </p>
+
+        <div class="portfolio-category">
+          <div class="portfolio-cat-title">
+            🌐 对外英文传播
+            <span class="cat-badge">SCU Global</span>
+          </div>
+          <div class="portfolio-grid">
+            <a class="pf-card" href="https://global.scu.edu.cn/?news/1797" target="_blank" rel="noopener">
+              <div class="pf-card-top">
+                <div class="pf-icon">🌍</div>
+                <div class="pf-title">四川大学英文官网 · 校庆报道</div>
+              </div>
+              <div class="pf-desc">四川大学120周年校庆英文版对外传播报道，面向海外受众的国际传播内容。</div>
+              <div class="pf-meta">
+                <span class="pf-tag blue">英文报道</span>
+                <span class="pf-tag blue">对外传播</span>
+                <span class="pf-tag blue">120周年校庆</span>
+              </div>
+              <div class="pf-link-hint">↗ global.scu.edu.cn</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="portfolio-category">
+          <div class="portfolio-cat-title">
+            💬 微信公众号 · 校庆系列推文
+            <span class="cat-badge">阅读量 20w+</span>
+          </div>
+          <div class="portfolio-grid">
+
+            <a class="pf-card" href="https://mp.weixin.qq.com/s/0fqnLlumO_h50j2jEFazVQ" target="_blank" rel="noopener">
+              <div class="pf-card-top">
+                <div class="pf-icon">🎓</div>
+                <div class="pf-title">四川大学120周年校庆推文（一）</div>
+              </div>
+              <div class="pf-desc">校庆系列原创推文，全程参与采编策划，内容深度报道120年川大历史与精神传承。</div>
+              <div class="pf-meta">
+                <span class="pf-tag">微信推文</span>
+                <span class="pf-tag">校庆系列</span>
+              </div>
+              <div class="pf-link-hint">↗ 微信公众号</div>
+            </a>
+
+            <a class="pf-card" href="https://mp.weixin.qq.com/s/a37GOXIezEZI2gtN-RpvNw" target="_blank" rel="noopener">
+              <div class="pf-card-top">
+                <div class="pf-icon">🏛️</div>
+                <div class="pf-title">四川大学120周年校庆推文（二）</div>
+              </div>
+              <div class="pf-desc">校庆系列推文深度报道，记录川大百廿年辉煌历程与卓越精神。</div>
+              <div class="pf-meta">
+                <span class="pf-tag">微信推文</span>
+                <span class="pf-tag">校庆系列</span>
+              </div>
+              <div class="pf-link-hint">↗ 微信公众号</div>
+            </a>
+
+            <a class="pf-card" href="https://mp.weixin.qq.com/s/zvXDZnh7ordJIVc8eELwGg" target="_blank" rel="noopener">
+              <div class="pf-card-top">
+                <div class="pf-icon">📸</div>
+                <div class="pf-title">四川大学120周年校庆推文（三）</div>
+              </div>
+              <div class="pf-desc">校庆系列原创深度报道，记录师生同庆百廿华诞的珍贵瞬间与故事。</div>
+              <div class="pf-meta">
+                <span class="pf-tag">微信推文</span>
+                <span class="pf-tag">校庆系列</span>
+              </div>
+              <div class="pf-link-hint">↗ 微信公众号</div>
+            </a>
+
+            <a class="pf-card" href="https://mp.weixin.qq.com/s/GdCE6sStAkDR02U_thTQ9w" target="_blank" rel="noopener">
+              <div class="pf-card-top">
+                <div class="pf-icon">🌸</div>
+                <div class="pf-title">四川大学120周年校庆推文（四）</div>
+              </div>
+              <div class="pf-desc">校庆主题推文，深入挖掘川大百廿办学精神，展现厚重的历史底蕴与文化积淀。</div>
+              <div class="pf-meta">
+                <span class="pf-tag">微信推文</span>
+                <span class="pf-tag">校庆系列</span>
+              </div>
+              <div class="pf-link-hint">↗ 微信公众号</div>
+            </a>
+
+            <a class="pf-card" href="https://mp.weixin.qq.com/s/RaKG4I_pl7j0vufthzu9Cw" target="_blank" rel="noopener">
+              <div class="pf-card-top">
+                <div class="pf-icon">✨</div>
+                <div class="pf-title">四川大学120周年校庆推文（五）</div>
+              </div>
+              <div class="pf-desc">校庆收官之作，总结百廿年川大精神，展望未来发展愿景，引发广泛传播与关注。</div>
+              <div class="pf-meta">
+                <span class="pf-tag">微信推文</span>
+                <span class="pf-tag">校庆系列</span>
+              </div>
+              <div class="pf-link-hint">↗ 微信公众号</div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 个人公众号 -->
+      <div class="card">
+        <div class="section-title"><span class="icon">✍️</span>个人公众号 · 乌索莹</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-bottom:16px;line-height:1.7;">
+          个人原创微信公众号「乌索莹」，专注生活观察与深度内容创作，荣获<span style="color:var(--accent);font-weight:700;">今日头条优秀创作者</span>认证。
+        </p>
+        <div class="portfolio-grid">
+
+          <a class="pf-card" href="https://mp.weixin.qq.com/s/_eamKauM2KriV-BJE6mBzQ" target="_blank" rel="noopener">
+            <div class="pf-card-top">
+              <div class="pf-icon">🖊️</div>
+              <div class="pf-title">个人原创文章（一）</div>
+            </div>
+            <div class="pf-desc">个人公众号「乌索莹」原创内容，展示独特的文字表达风格与内容创作能力。</div>
+            <div class="pf-meta">
+              <span class="pf-tag orange">个人创作</span>
+              <span class="pf-tag orange">乌索莹</span>
+            </div>
+            <div class="pf-link-hint">↗ 微信公众号</div>
+          </a>
+
+          <a class="pf-card" href="https://mp.weixin.qq.com/s/B2VQbBEJDBy2KYD8FPZ1SQ" target="_blank" rel="noopener">
+            <div class="pf-card-top">
+              <div class="pf-icon">✒️</div>
+              <div class="pf-title">个人原创文章（二）</div>
+            </div>
+            <div class="pf-desc">个人公众号「乌索莹」原创内容，记录深度思考与生活感悟，体现扎实的中文写作功底。</div>
+            <div class="pf-meta">
+              <span class="pf-tag orange">个人创作</span>
+              <span class="pf-tag orange">乌索莹</span>
+            </div>
+            <div class="pf-link-hint">↗ 微信公众号</div>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- 页脚 -->
+<footer class="site-footer">
+  李冰莹 · 英文出镜记者 · bingyingdre@sina.com
+</footer>
+
+<!-- ========== JavaScript ========== -->
+<script>
+  /* ============================
+     1. 栏目切换逻辑（单页应用）
+  ============================ */
+  const allSections = document.querySelectorAll('.page-section');
+  const allNavBtns  = document.querySelectorAll('[data-target]');
+
+  function switchPage(target) {
+    // 隐藏所有栏目
+    allSections.forEach(s => s.classList.remove('active'));
+    // 显示目标栏目
+    const targetEl = document.getElementById(target);
+    if (targetEl) targetEl.classList.add('active');
+
+    // 更新导航按钮高亮
+    allNavBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === target);
+    });
+
+    // 技能页：触发进度条动画
+    if (target === 'page-skills') animateProgressBars();
+
+    // 关闭移动菜单
+    closeMobileMenu();
+
+    // 滚动到顶部
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  allNavBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchPage(btn.dataset.target));
+  });
+
+  /* ============================
+     2. 汉堡菜单切换（移动端）
+  ============================ */
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+  }
+
+  // 点击页面其他区域关闭菜单
+  document.addEventListener('click', e => {
+    if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
+  /* ============================
+     3. 滚动时导航加阴影
+  ============================ */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  /* ============================
+     4. 技能进度条动画
+  ============================ */
+  let progressAnimated = false;
+  function animateProgressBars() {
+    if (progressAnimated) return;
+    progressAnimated = true;
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+      const w = bar.dataset.width || 0;
+      // 延迟一帧确保动画触发
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bar.style.width = w + '%';
+        });
+      });
+    });
+  }
+
+  /* ============================
+     5. 头像优先级探测函数
+     按顺序尝试: avatar.png → avatar.jpg → avatar.jpeg
+     只要其中一个成功，立即设为头像。
+     加载失败时保持渐变+首字母占位，布局不塌陷。
+  ============================ */
+  function detectAndLoadAvatar() {
+    const candidates = ['avatar.png', 'avatar.jpg', 'avatar.jpeg'];
+    const imgEl      = document.getElementById('avatarImg');
+    const initials   = document.querySelector('.avatar-initials');
+
+    let index = 0;
+
+    function tryNext() {
+      if (index >= candidates.length) {
+        // 所有格式均不存在，继续显示占位
+        return;
+      }
+      const src = candidates[index];
+      index++;
+
+      const tester = new Image();
+
+      tester.onload = function () {
+        // 探测成功：显示真实头像，隐藏首字母
+        imgEl.src = src;
+        imgEl.style.display = 'block';
+        if (initials) initials.style.display = 'none';
+      };
+
+      tester.onerror = function () {
+        // 当前格式不存在，尝试下一个
+        tryNext();
+      };
+
+      tester.src = src;
+    }
+
+    tryNext();
+  }
+
+  // 页面加载后执行探测
+  detectAndLoadAvatar();
+</script>
+</body>
+</html>
